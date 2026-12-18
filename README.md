@@ -1,17 +1,40 @@
+# Student Record Management System for macOS
 
-## 🌐 Socials:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/bedu9111) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:bedu9111) 
+A native macOS desktop app for managing student records. I started with a menu-driven C++ console program, then built a graphical version using Objective-C++, Cocoa, Metal, and Dear ImGui. The C++ record-management logic is separate from the interface.
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=for-the-badge&logo=netlify&logoColor=#00C7B7) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=for-the-badge&logo=Matplotlib&logoColor=black)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=bedu9111&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![](https://streak-stats.demolab.com/?user=bedu9111&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=bedu9111&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
+## What it does
 
----
-[![](https://komarev.com/ghpvc/?username=bedu9111&icon=0&color=0)](https://visitcount.itsvg.in)
+- Add, edit, and delete student records, with an option to undo a deletion during the current session.
+- Filter records by name or department and sort them by ID, name, or CGPA.
+- View the highest-scoring student and see performance labels based on CGPA.
+- Save records locally to `students.csv` without a database server.
 
-## Bedanand kumar Sah
+## Build and run
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+You’ll need a Mac, Git, and the Xcode Command Line Tools. If the command-line tools aren’t installed, run `xcode-select --install` and finish the installation first.
+
+```bash
+git clone https://github.com/bedu9111/SRMS-GUI_based-.git
+cd SRMS-GUI_based-/Project_2
+make
+./srms_gui
+```
+
+The Makefile is in `Project_2/`, not the repository root. Run the app from that directory as shown above: it reads and writes `students.csv` relative to where you launch it.
+
+## Try the demo
+
+Sign in with username `admin` and password `admin123`. Add a fictional record, find it by department, then delete it and try Undo. Restart the app to see that the restored record was saved.
+
+The login is for the local demo only. Use fictional records, not real student data.
+
+## How it’s built
+
+| File or folder | Role |
+| --- | --- |
+| `Project_2/SRMS_Core.cpp` and `SRMS.h` | Student records, search, sorting, deletion history, and CSV storage. |
+| `Project_2/main_gui.mm` | Connects the C++ logic to the macOS window and renders the interface with Dear ImGui and Metal. |
+| `Project_2/imgui/` | Dear ImGui sources and macOS/Metal backends used by the build. |
+| `Project_2/Makefile` | Compiles and links the `srms_gui` executable. |
+
+[See the original C++ console version](https://github.com/bedu9111/SRMS-console_based-).
